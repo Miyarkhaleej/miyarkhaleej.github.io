@@ -1,0 +1,19 @@
+Photos from Unsplash (unsplash.com), used under the Unsplash License: free for commercial use, attribution not required.
+File -> source image:
+hero-dubai.jpg  https://images.unsplash.com/photo-1607414851776-f2fcc379fb48
+hero-riyadh.jpg  https://images.unsplash.com/photo-1694018359679-49465b4c0d61
+hero-doha.jpg  https://images.unsplash.com/photo-1766858667583-4a95a30cac12
+about-hero.jpg  https://images.unsplash.com/photo-1734764817310-b2d511c9d4ac
+do-report.jpg  https://images.unsplash.com/photo-1685113872064-de4180a0ea93
+do-scorecard.jpg  https://images.unsplash.com/photo-1638180940769-bc94c1ffc9cd
+do-packs.jpg  https://images.unsplash.com/photo-1784637729389-f24e1d2a8b22
+m-saudi.jpg  https://images.unsplash.com/photo-1778846266217-6a7783e6eabd
+m-uae.jpg  https://images.unsplash.com/photo-1737475989302-961a183e6b5e
+m-qatar.jpg  https://images.unsplash.com/photo-1700901742651-6b353164caf3
+m-kuwait.jpg  https://images.unsplash.com/photo-1610259673297-3f0f6a049fc9
+m-bahrain.jpg  https://images.unsplash.com/photo-1748066768504-99532da7d1e9
+m-oman.jpg  https://images.unsplash.com/photo-1723883480638-95ac2fdd1dfa
+p-desk.jpg  https://images.unsplash.com/photo-1681505515542-3a6c4ef756c4
+p-owner.jpg  https://images.unsplash.com/photo-1756412066387-2b518da6a7d6
+p-walk.jpg  https://images.unsplash.com/photo-1607596798924-ae8a3d31090b
+pattern.jpg  https://images.unsplash.com/photo-1764217551686-e0cb0a9a0d37
