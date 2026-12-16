@@ -32,6 +32,61 @@
     }
   }
 
+  /* email panel: a mailto link does nothing on a computer with no email app, so show the address and choices instead */
+  var mailLinks = $$('a[href^="mailto:"]');
+  if (mailLinks.length && window.HTMLDialogElement) {
+    var M = root.lang === 'ar' ? {
+      hs: 'اطلب بطاقة قطاعك', ps: 'راسلنا وأخبرنا بنشاط شركتك. سنرسل إليك رسم النظراء لقطاعك، عادةً خلال أسبوع.',
+      hg: 'راسلنا', pg: 'أرسل إلينا رسالة على العنوان أدناه.',
+      copy: 'انسخ العنوان', copied: 'تم النسخ', gmail: 'افتح في Gmail', app: 'افتح تطبيق البريد', close: 'إغلاق'
+    } : {
+      hs: 'Request your sector scorecard', ps: 'Email us and tell us what your company does. We will send the peer chart for your sector, usually within a week.',
+      hg: 'Write to us', pg: 'Send us an email at the address below.',
+      copy: 'Copy address', copied: 'Copied', gmail: 'Open in Gmail', app: 'Open my email app', close: 'Close'
+    };
+    var dlg = doc.createElement('dialog');
+    dlg.className = 'mail';
+    dlg.setAttribute('aria-labelledby', 'mail-h');
+    dlg.innerHTML = '<button type="button" class="mail-x" aria-label="' + M.close + '">&times;</button>' +
+      '<h2 id="mail-h"></h2><p class="mail-p"></p>' +
+      '<div class="mail-row"><span class="mail-addr" dir="ltr"></span><button type="button" class="mail-copy">' + M.copy + '</button></div>' +
+      '<div class="mail-acts"><a class="btn btn-dark mail-gmail" target="_blank" rel="noopener">' + M.gmail + '</a>' +
+      '<a class="btn btn-line mail-app">' + M.app + '</a></div>';
+    doc.body.appendChild(dlg);
+    var addrEl = $('.mail-addr', dlg), copyBtn = $('.mail-copy', dlg), copyTimer = null;
+    var openMail = function (href) {
+      var parts = href.replace('mailto:', '').split('?');
+      var addr = decodeURIComponent(parts[0]), subj = '';
+      (parts[1] || '').split('&').forEach(function (kv) { if (kv.indexOf('subject=') === 0) subj = decodeURIComponent(kv.slice(8)); });
+      $('#mail-h', dlg).textContent = subj ? M.hs : M.hg;
+      $('.mail-p', dlg).textContent = subj ? M.ps : M.pg;
+      addrEl.textContent = addr;
+      copyBtn.textContent = M.copy;
+      $('.mail-gmail', dlg).href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr) + (subj ? '&su=' + encodeURIComponent(subj) : '');
+      $('.mail-app', dlg).href = href;
+      dlg.showModal();
+    };
+    var selectAddr = function () {
+      var r = doc.createRange(); r.selectNodeContents(addrEl);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    };
+    copyBtn.addEventListener('click', function () {
+      var done = function () { copyBtn.textContent = M.copied; clearTimeout(copyTimer); copyTimer = setTimeout(function () { copyBtn.textContent = M.copy; }, 2500); };
+      var fallback = function () { selectAddr(); try { if (doc.execCommand('copy')) done(); } catch (_) {} };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addrEl.textContent).then(done, fallback);
+      else fallback();
+    });
+    $('.mail-x', dlg).addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    mailLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openMail(a.getAttribute('href'));
+      });
+    });
+  }
+
   /* hero slider */
   var hero = $('[data-slider]');
   if (hero) {

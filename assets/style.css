@@ -61,6 +61,29 @@ html[lang="ar"] .kicker { letter-spacing: 0; text-transform: none; font-size: 16
 .btn-accent:hover { background: #1A8B78; }
 .btn-dark { background: var(--ink); color: var(--paper); }
 .btn-dark:hover { background: var(--ink-2); }
+.btn-line { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
+
+/* email panel */
+.mail { margin: auto; width: min(540px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; border: 0; border-radius: 18px; padding: 42px 36px 34px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px rgba(14, 42, 59, .4); }
+.mail::backdrop { background: rgba(14, 42, 59, .66); }
+.mail h2 { font-family: var(--display); font-weight: var(--dw); font-size: 31px; line-height: 1.15; letter-spacing: -.012em; padding-inline-end: 40px; }
+.mail-p { margin-top: 12px; color: var(--muted); }
+.mail-x { position: absolute; top: 14px; inset-inline-end: 14px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: transparent; cursor: pointer; font-size: 26px; line-height: 1; }
+.mail-x:hover { background: var(--paper-2); }
+.mail-row { margin-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 14px 14px 20px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; }
+[dir="rtl"] .mail-row { padding: 14px 20px 14px 14px; }
+.mail-addr { font-size: 19px; font-weight: 500; overflow-wrap: anywhere; user-select: all; }
+.mail-copy { border: 1px solid var(--ink); background: transparent; border-radius: 999px; padding: 8px 18px; font-size: 15px; font-weight: 500; cursor: pointer; transition: background .25s, color .25s; }
+.mail-copy:hover { background: var(--ink); color: var(--paper); }
+.mail-acts { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+.mail-acts .btn { padding: 13px 24px; font-size: 15px; }
+.mail :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .mail { padding: 38px 22px 26px; }
+  .mail h2 { font-size: 26px; }
+  .mail-acts .btn { flex: 1 1 100%; justify-content: center; }
+}
 .arr { width: 18px; height: 12px; flex: none; transition: transform .3s var(--ease); }
 [dir="rtl"] .arr { transform: scaleX(-1); }
 a:hover > .arr, .btn:hover > .arr { transform: translateX(5px); }
